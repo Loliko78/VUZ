@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нейронные Сети | Простой обзор</title>
+    <style>
+        :root {
+            --primary-dark: #0f0f0f;
+            --secondary-dark: #1a1a1a;
+            --accent-purple: #7c3aed;
+            --accent-light: #a78bfa;
+            --text-light: #ffffff;
+            --text-gray: #cccccc;
+            --border-color: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: var(--secondary-dark);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: var(--secondary-dark);
+            margin-bottom: 3rem;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Applications List */
+        .applications-section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--accent-light);
+        }
+        
+        .applications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .application-item {
+            background: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        
+        .application-item:hover {
+            border-color: var(--accent-purple);
+            transform: translateX(10px);
+        }
+        
+        .item-icon {
+            font-size: 2.5rem;
+            color: var(--accent-purple);
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .item-description {
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        /* Chat Section */
+        .chat-section {
+            background: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .chat-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--accent-light);
+            text-align: center;
+        }
+        
+        .prompt-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .input-wrapper {
+            flex: 1;
+        }
+        
+        .inpt {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        .inpt:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+        }
+        
+        .submit-btn {
+            background: var(--accent-purple);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .submit-btn:hover {
+            background: var(--accent-light);
+        }
+        
+        .output-container {
+            background: var(--primary-dark);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            min-height: 150px;
+        }
+        
+        .output-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent-purple);
+        }
+        
+        .answer-content {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--accent-purple);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-dark);
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .footer-text {
+            color: var(--text-gray);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .application-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .item-icon {
+                min-width: auto;
+            }
+            
+            .prompt-form {
+                flex-direction: column;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .application-item:hover {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Обзор применений искусственных нейронных сетей</h1>
+            <p class="hero-subtitle">ИСТ-2513 Ерохов К.А.</p>
+        </div>
+    </section>
+
+
+    <section class="applications-section">
+        <div class="container">
+            <h2 class="section-title">Области применения нейронных сетей</h2>
+            
+            <div class="applications-list">
+
+                <div class="application-item">
+                    <div class="item-icon">🏥</div>
+                    <div class="item-content">
+                        <h3 class="item-title">Медицинская диагностика и лечение</h3>
+                        <p class="item-description">
+                            Нейронные сети революционизируют медицину, обеспечивая высокоточную диагностику заболеваний 
+                            по медицинским изображениям (рентген, МРТ, КТ). Алгоритмы машинного обучения помогают выявлять 
+                            ранние стадии рака, анализировать патологии и разрабатывать персонализированные планы лечения 
+                            на основе данных пациента.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="application-item">
+                    <div class="item-icon">🚗</div>
+                    <div class="item-content">
+                        <h3 class="item-title">Автономные транспортные системы</h3>
+                        <p class="item-description">
+                            Беспилотные автомобили используют сложные нейросетевые архитектуры для восприятия окружающей 
+                            среды, распознавания объектов, пешеходов и дорожных знаков. Нейронные сети обрабатывают данные 
+                            с лидаров, камер и сенсоров в реальном времени, принимая решения о траектории движения 
+                            и предотвращая аварии.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="application-item">
+                    <div class="item-icon">💳</div>
+                    <div class="item-content">
+                        <h3 class="item-title">Финансовый анализ и прогнозирование</h3>
+                        <p class="item-description">
+                            В финансовом секторе нейронные сети применяются для прогнозирования курсов акций, 
+                            выявления мошеннических операций и оптимизации инвестиционных портфелей. Алгоритмы 
+                            анализируют огромные объемы рыночных данных, выявляя сложные паттерны и зависимости, 
+                            недоступные традиционным методам анализа.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="application-item">
+                    <div class="item-icon">🎨</div>
+                    <div class="item-content">
+                        <h3 class="item-title">Генеративное искусство и творчество</h3>
+                        <p class="item-description">
+                            Генеративные нейронные сети, такие как GAN и диффузионные модели, создают уникальные 
+                            произведения искусства, музыку и тексты. Эти технологии открывают новые возможности 
+                            для дизайнеров, художников и музыкантов, позволяя генерировать контент на основе 
+                            текстовых описаний или стилистических reference.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="application-item">
+                    <div class="item-icon">🤖</div>
+                    <div class="item-content">
+                        <h3 class="item-title">Робототехника и автоматизация</h3>
+                        <p class="item-description">
+                            Нейронные сети обеспечивают роботов способностью к обучению и адаптации в изменяющихся 
+                            условиях. Алгоритмы глубокого обучения позволяют роботам распознавать объекты, 
+                            манипулировать ими с высокой точностью и обучаться новым задачам через демонстрацию 
+                            или методом проб и ошибок.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="application-item">
+                    <div class="item-icon">🔒</div>
+                    <div class="item-content">
+                        <h3 class="item-title">Кибербезопасность и защита данных</h3>
+                        <p class="item-description">
+                            В области кибербезопасности нейронные сети используются для обнаружения аномалий, 
+                            идентификации вредоносного ПО и предотвращения кибератак. Алгоритмы анализируют 
+                            сетевой трафик, выявляя подозрительные активности и защищая критически важные 
+                            информационные системы от современных угроз.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="chat-section">
+        <div class="container">
+            <h2 class="chat-title">Задайте вопрос о нейронных сетях</h2>
+            
+            <form class="prompt" method="POST" onsubmit="handleSubmit(event)">
+                <div class="prompt-form">
+                    <div class="input-wrapper">
+                        <input type="text" class="inpt" name="prompt" placeholder="Введите ваш вопрос здесь..." required>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить вопрос</button>
+                </div>
+            </form>
+            
+            <div class="loading" id="loading">
+                <p>Обрабатываю запрос...</p>
+            </div>
+            
+            <div class="output-container">
+                {% if answer %}
+                    <h3 class="output-title">Ответ:</h3>
+                    <div class="answer-content">{{ answer }}</div>
+                {% else %}
+                    <h3 class="output-title">Готов к диалогу</h3>
+                    <div class="answer-content">
+                        Задайте любой вопрос о нейронных сетях, их применении, принципах работы или перспективах развития, 
+                        и я постараюсь дать развернутый и понятный ответ на основе современных знаний в области искусственного интеллекта.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+            
+            setTimeout(() => {
+                loading.style.display = 'none';
+            }, 3000);
+            
+            event.target.submit();
+        }
+    </script>
+</body>
+</html>
